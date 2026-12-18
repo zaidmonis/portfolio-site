@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.DS_Store
+.env*
+.*-attachments/
+*.log
+PORTFOLIO_TRACKER.md
+*_Prompt.md
+LOCAL_NOTES.md
+portrait-source.png
+portrait.mjs
+qa/*
+!qa/test.mjs
+!qa/portrait.mjs
+!qa/ai.mjs
+!qa/current-work.mjs
