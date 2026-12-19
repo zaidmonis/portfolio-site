@@ -1972,7 +1972,7 @@ footer .brand {
   top: 96px;
   bottom: auto;
   width: min(690px, 73svh);
-  aspect-ratio: 1.14;
+  aspect-ratio: 1;
   mask-image: none;
   pointer-events: none;
   will-change: translate;
@@ -2051,7 +2051,7 @@ footer .brand {
   .portrait {
     width: clamp(370px, 52svh, 510px);
     top: calc(50% - min(35svh, 340px));
-    aspect-ratio: 1.11;
+    aspect-ratio: 1;
   }
   .meta {
     top: 105px;
@@ -2085,7 +2085,7 @@ footer .brand {
 }
 .portrait img {
   mask-image:
-    linear-gradient(black 66%, transparent 100%),
+    linear-gradient(black 57%, #0006 66%, #0005 80%, transparent 100%),
     linear-gradient(90deg, transparent, #000 9% 91%, transparent);
   mask-composite: intersect;
 }

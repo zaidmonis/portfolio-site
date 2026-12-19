@@ -69,7 +69,7 @@ export function portrait(stage: HTMLElement) {
           light:
             Math.pow(light, 0.77) *
             (0.58 + 0.42 * rand()) *
-            (1 - ramp(0.675, 0.96, v)),
+            (1 - ramp(0.56, 0.84, v)),
           warm: pixels[k + 1] < pixels[k] * 0.85,
         });
       }
@@ -113,6 +113,20 @@ export function portrait(stage: HTMLElement) {
     .decode()
     .then(sample)
     .catch(() => {});
+  // Align the collar with the intro even when the name wraps or fonts load late.
+  const align = new ResizeObserver(() => {
+    const phone = mobile.matches;
+    const clearance = phone ? 114 : 90;
+    const collar = phone ? 0.66 : 0.63;
+    const size = 0.95 * Math.min(
+      (intro.offsetTop - clearance) / collar,
+      phone ? Math.min(innerWidth * 1.22, 535) : 730,
+    );
+    stage.style.width = size + "px";
+    stage.style.top = intro.offsetTop - size * collar + "px";
+  });
+  align.observe(hero);
+  align.observe(intro);
   new ResizeObserver(sample).observe(stage);
   function draw(time: number) {
     if (!ctx || !running || (!enabled && mobile.matches)) return;

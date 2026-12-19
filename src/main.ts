@@ -40,7 +40,7 @@ const label = (s: string, t: string) =>
   `<div class="label mono"><span>${s}</span><small>${t}</small></div>`;
 const heading = (s: string, t: string, intro = "") =>
   `<div class="heading"><h2>${s}<br><em>${t}</em></h2>${intro ? `<div>${intro}</div>` : ""}</div>`;
-const hero = `<button id="effects" hidden></button><section id="top"><div class="gridlines"></div><div class="portrait" aria-hidden="true"><img src="${base}portrait.png" alt="" fetchpriority="high"><canvas></canvas></div>
+const hero = `<button id="effects" hidden></button><section id="top"><div class="gridlines"></div><div class="portrait" aria-hidden="true"><img src="${base}portrait.png?v=2" alt="" fetchpriority="high"><canvas></canvas></div>
 <div class="meta mono"><span class="dot">${o.roles}</span><span>Based in ${o.location} · Thinking beyond</span></div>
 <div class="presence mono"><span>01 / Presence</span><b>+</b>Engineering<br>Automation<br>Human connection</div>
 <div class="intro"><div class="mono">A human perspective on technology</div><h1><span>${o.name.split(" ")[0]} <em>Zaid</em></span></h1><p>${o.intro}</p><div class="actions">${link("Explore my work", "#work", "pill")}${link("Start a conversation", "#contact")}</div></div>
