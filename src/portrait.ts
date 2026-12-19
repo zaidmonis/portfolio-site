@@ -29,9 +29,6 @@ export function portrait(stage: HTMLElement) {
     extra = 0,
     progress = 0,
     points: Point[] = [];
-  let mouseX = -1000,
-    mouseY = -1000,
-    hover = 0;
   function sample() {
     if (!ctx || !img.naturalWidth) return;
     width = stage.offsetWidth;
@@ -117,15 +114,6 @@ export function portrait(stage: HTMLElement) {
     .then(sample)
     .catch(() => {});
   new ResizeObserver(sample).observe(stage);
-  addEventListener("pointermove", (e) => {
-    if (progress > 0.62) return;
-    const bounds = stage.getBoundingClientRect();
-    mouseX = e.clientX - bounds.left;
-    mouseY = e.clientY - bounds.top;
-  });
-  document.addEventListener("pointerleave", () => {
-    mouseX = mouseY = -1000;
-  });
   function draw(time: number) {
     if (!ctx || !running || (!enabled && mobile.matches)) return;
     ctx.clearRect(-extra, -height * 0.12, width + extra * 2, height * 1.25);
@@ -136,19 +124,11 @@ export function portrait(stage: HTMLElement) {
     const spread = width * drift;
     const alpha = (1 - ramp(0.23, 0.57, progress)) * (1 - 0.36 * loosen);
     const size = Math.max(1.25, width / 390);
-    hover +=
-      (Number(mouseX >= 0 && mouseX < width && mouseY >= 0 && mouseY < height) -
-        hover) *
-      0.15;
     ctx.fillStyle = "#fffbf4";
     let warm = false;
     for (const point of points) {
       const { x, y, phase, light } = point;
       const wave = Math.sin(phase + t * 1.1);
-      const dx = x - mouseX,
-        dy = y - mouseY;
-      const near =
-        hover * Math.max(0, 1 - (dx * dx + dy * dy) / (width * width * 0.025));
       const offset = 1.1 + loosen * 1.35;
       const outside = ramp(0.625, 0.83, y / height);
       const X =
@@ -158,8 +138,7 @@ export function portrait(stage: HTMLElement) {
           ((x / width - 0.5) * (2.1 - outside * 1.8) +
             point.drift +
             0.06 * Math.cos(phase * 0.28 + t) +
-            point.depth * (0.025 + outside * 0.2)) +
-        dx * near * 0.16;
+            point.depth * (0.025 + outside * 0.2));
       const Y =
         y +
         Math.cos(phase * 0.71 + t) * offset +
@@ -167,15 +146,13 @@ export function portrait(stage: HTMLElement) {
           loosen *
           (0.032 * Math.sin(phase * 0.32 + t) +
             0.52 * drift * (0.5 - y / height) +
-            point.depth * (0.01 + outside * 0.12)) +
-        dy * near * 0.16;
+            point.depth * (0.01 + outside * 0.12));
       if (warm !== point.warm) {
         warm = point.warm;
         ctx.fillStyle = warm ? "#ffa359" : "#fffbf4";
       }
       ctx.globalAlpha = clamp(
-        alpha *
-          (light * (1.04 + 0.31 * wave) + near * 0.32 + (warm ? 0.19 : 0)),
+        alpha * (light * (1.04 + 0.31 * wave) + (warm ? 0.19 : 0)),
       );
       ctx.fillRect(X, Y, size, size * 1.12);
     }
