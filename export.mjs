@@ -41,7 +41,7 @@ function redirect(path, destination) {
 
 if (!process.env.PAGES_BASE_PATH) {
   for (const project of ["camera-simulation", "works-on-my-machine", "zaid.github.io"]) {
-    redirect(project, "https://zaidmonis.github.io/" + project + "/");
+    redirect(project, "https://zaidmonis.github.io/" + project + "/index.html");
   }
   const home = "https://mzaid.dev/";
   for (const [path, target] of Object.entries({

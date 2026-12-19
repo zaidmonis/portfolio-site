@@ -25,6 +25,8 @@ Run `npm test` in a second terminal with Google Chrome installed. The suite chec
 
 ## Publishing
 
-The Pages workflow runs on pushes to main and can also be started from GitHub Actions. It installs locked dependencies, runs lint and TypeScript checks, builds the site and deploys only `dist/`. The build uses the base path from GitHub Pages. For a local subdirectory build and preview, set `PAGES_BASE_PATH=/portfolio-site` for both commands and `BASE_URL=http://localhost:4173/portfolio-site` for the tests.
+Every push to `main` runs [Publish portfolio](https://github.com/zaidmonis/portfolio-site/actions/workflows/pages.yml) and deploys the successful build to [mzaid.dev](https://mzaid.dev/). This repository owns the custom domain. No second workflow is needed. To roll back, revert the relevant change on main and push.
 
-The static export creates a directory index for each page, including the five project case studies. Direct links work without a server-side router.
+The workflow installs locked dependencies, runs lint and TypeScript checks, builds the site and uploads only `dist/`. Keep the production base path at the domain root.
+
+The static export creates directory indexes for all portfolio pages. It redirects the previous portfolio URLs, preserves the older section links, and forwards the three former project paths to their GitHub Pages sites. The résumé is served from `public/Resume.pdf`.
